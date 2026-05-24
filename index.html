@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LSPD Live SOP Coach - Full</title>
+<style>
+:root {
+ --bg:#050912;--panel:#0b1625;--panel2:#101f34;--line:#2c4666;--text:#edf6ff;--muted:#9fb4ca;
+ --blue:#54a8ff;--gold:#f5c14d;--red:#ff6161;--green:#65e68d;--purple:#cf8cff;--orange:#ff9f43;
+ --soft:rgba(255,255,255,.045);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top,#142b4a 0,#07101b 45%,#02050a 100%);color:var(--text)}
+header{position:sticky;top:0;z-index:20;background:rgba(3,8,15,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+h1{margin:0;font-size:25px;letter-spacing:.5px}.gold{color:var(--gold)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.top{display:grid;grid-template-columns:110px 150px 110px 110px;gap:8px}
+label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
+input,select,textarea{width:100%;background:#07111f;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--text);outline:none}
+textarea{min-height:78px;resize:vertical}
+.layout{display:grid;grid-template-columns:285px 1fr 430px;gap:14px;padding:14px}
+.panel{background:linear-gradient(180deg,rgba(16,31,52,.98),rgba(7,16,28,.98));border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 18px 42px rgba(0,0,0,.33)}
+h2{margin:0 0 12px;color:var(--blue);font-size:19px}h3{margin:0 0 8px;color:#d9ecff;font-size:15px}
+.section{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:13px;margin-bottom:13px}.section:last-child{border:0;margin:0;padding:0}
+.menu{display:grid;gap:8px;max-height:65vh;overflow:auto;padding-right:3px}
+button{border:1px solid var(--line);background:#081423;color:var(--text);border-radius:12px;padding:10px;cursor:pointer;font-weight:700}
+button:hover{border-color:var(--blue)}button.active{background:#123a64;border-color:var(--blue)}button.small{padding:7px 8px;font-size:12px}button.full{width:100%;text-align:left}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.homeGrid{display:grid;grid-template-columns:repeat(3,minmax(210px,1fr));gap:12px}
+.card{background:#081321;border:1px solid var(--line);border-radius:16px;padding:13px;cursor:pointer;min-height:160px}
+.card:hover{border-color:var(--blue);background:#0c1a2d}.card h3{color:var(--gold)}.card ul{margin:8px 0 0 18px;padding:0;line-height:1.45;color:#dcecff;font-size:13px}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px}.pill{font-size:11px;color:#dcecff;border:1px solid var(--line);border-radius:999px;padding:4px 7px;background:rgba(255,255,255,.04)}
+.guide{display:grid;grid-template-columns:1.05fr .95fr;gap:12px}.formGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.wide{grid-column:1/-1}
+.step{background:#07111f;border:1px solid rgba(84,168,255,.26);border-radius:14px;padding:12px;margin-bottom:10px}
+.step h3{color:var(--gold)}.step p,.step li{line-height:1.45;color:#dcecff}.step ul{padding-left:20px;margin:6px 0 0}
+.good,.warn,.info{border-radius:12px;padding:10px;line-height:1.4}.good{border-left:4px solid var(--green);background:rgba(101,230,141,.08)}.warn{border-left:4px solid var(--red);background:rgba(255,97,97,.08)}.info{border-left:4px solid var(--blue);background:rgba(84,168,255,.08)}
+.check{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid rgba(255,255,255,.08);background:var(--soft);border-radius:10px;margin-bottom:7px;font-size:13px}.check input{width:auto;margin-top:2px}
+.radio{background:#07111f;border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px}.radio b{color:var(--gold)}.radio p{margin:7px 0 9px;color:#dcecff;line-height:1.35;font-size:13px}
+.output{background:#02060c;border:1px solid var(--line);border-radius:14px;padding:12px;white-space:pre-wrap;min-height:220px;line-height:1.45;color:#f2f8ff}
+.charge{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--soft);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;margin-bottom:7px}.charge small{color:var(--muted)}.muted{color:var(--muted);font-size:12px;line-height:1.35}
+.search{margin-bottom:10px}.kbd{font-family:monospace;background:#02070d;border:1px solid var(--line);border-radius:6px;padding:2px 5px}
+.quickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:1300px){.layout{grid-template-columns:1fr}.top{grid-template-columns:repeat(2,1fr)}.guide{grid-template-columns:1fr}}
+@media(max-width:760px){header{grid-template-columns:1fr}.homeGrid,.formGrid,.quickgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>LSPD <span class="gold">Live SOP Coach</span></h1><div class="sub">Full cheat sheet + guided scenarios + radio lines + probable cause + charge hints + report builder. Single shareable HTML file.</div></div>
+ <div class="top">
+  <div><label>Callsign</label><input id="callsign" value="920" oninput="saveProfile()"></div>
+  <div><label>Officer</label><input id="officer" placeholder="Officer Name" oninput="saveProfile()"></div>
+  <div><label>TAC</label><input id="tac" placeholder="TAC 1" oninput="saveProfile()"></div>
+  <div><label>Timer</label><input id="timer" value="00:00" readonly></div>
+ </div>
+</header>
+<div class="layout">
+ <aside class="panel">
+  <h2>Scenarios</h2>
+  <input class="search" id="menuSearch" placeholder="Search scenario..." oninput="renderMenu()">
+  <div id="menu" class="menu"></div>
+  <div class="section" style="margin-top:12px">
+   <h2>Scene Timer</h2>
+   <div class="twocol"><button onclick="startTimer()">Start</button><button onclick="resetTimer()">Reset</button></div>
+  </div>
+  <div class="warn"><b>Report rule:</b><br>Write what you personally saw, why you acted, what you found, and the outcome.</div>
+ </aside>
+ <main class="panel">
+  <h2 id="title">Cheat Sheet</h2>
+  <div id="content"></div>
+ </main>
+ <aside class="panel">
+  <h2>Radio / Report</h2>
+  <div id="radioList" class="section"></div>
+  <div class="section">
+   <h3>Generated Output</h3>
+   <div id="output" class="output">Open a scenario or choose a radio template.</div>
+  </div>
+  <div class="btnrow section">
+   <button onclick="copyOutput()">Copy Output</button>
+   <button onclick="buildReport()">Build Report</button>
+   <button onclick="clearOutput()">Clear</button>
+  </div>
+  <h3>Suggested Charges</h3>
+  <div id="charges" class="muted">Tick facts in a scenario to see likely charges and warnings.</div>
+ </aside>
+</div>
+<script>
+const DATA = {"traffic": {"emoji": "🚗", "title": "Traffic Stop", "subtitle": "Unknown-risk stop: lawful reason, safe positioning, occupant info, clean comms.", "cheat": ["Have reasonable suspicion/probable cause before stop", "Radio location, vehicle description, occupants", "Angle cruiser for protection", "Watch hands and movement", "Escalate only from facts"], "fields": [["location", "Location", "Alta St / Power St"], ["vehicle", "Vehicle", "Black Sultan RS"], ["plate", "Plate", "AB12 XYZ"], ["occupants", "Occupants", "1"], ["reason", "Reason for stop", "Speeding / red light / BOLO / stolen vehicle"], ["behaviour", "Behaviour / observations", "Reaching around, refusing commands, visible baggie, smell of drugs", "textarea"], ["outcome", "Outcome", "Warning / ticket / detained / arrested / fled"]], "steps": [["Before the stop", "Know why you are stopping them. Do not stop someone on a secondary-only issue unless you already have another valid reason.", ["Check plate if possible", "Pick a safe location", "Call the stop before approaching"]], ["Radio the stop", "Keep it short: callsign, action, location, vehicle, plate, occupants.", ["Example: 920 performing a traffic stop at Alta/Power on a black Sultan, plate AB12 XYZ, occupied x1."]], ["Approach and gather", "Observe hands, occupants, movement, visible contraband/weapons, and whether the driver complies.", ["Do not say 'looked suspicious' in report", "Say what you saw: handoff, baggie, weapon, refusal, fleeing"]], ["Decision point", "Warning/ticket if routine. Detain/search only if you have legal basis.", ["Search bases: consent, probable cause, incident to arrest, weapon frisk, inventory after impound", "If weapon/felony/stolen vehicle → Code 5", "If they flee → Pursuit"]]], "facts": ["Valid stop reason", "Plate checked", "Occupants counted", "Suspicious movement", "Visible drugs / smell", "Weapon visible", "Driver refused lawful order", "Vehicle fled", "100+ mph / property damage / sidewalk", "Stolen vehicle confirmed", "Consent to search", "Search incident to arrest"], "radio": [["Initial traffic stop", "{cs} performing a traffic stop at {location} on a {vehicle}, plate {plate}, occupied x{occupants}. Reason: {reason}."], ["Request one additional", "{cs} requesting one additional to my traffic stop at {location}. Vehicle is {vehicle}, occupied x{occupants}."], ["Escalating", "{cs} traffic stop escalating at {location}. {behaviour}. Requesting additionals."], ["Vehicle fleeing", "{cs} vehicle fleeing from traffic stop at {location}. {vehicle}, plate {plate}, occupied x{occupants}. Initiating 10-80."], ["Code 4", "{cs} code 4 from the traffic stop at {location}. Outcome: {outcome}."]], "charges": {"Vehicle fled": ["evading"], "100+ mph / property damage / sidewalk": ["reckless_evading"], "Driver refused lawful order": ["disobeying"], "Stolen vehicle confirmed": ["stolen_vehicle"], "Visible drugs / smell": ["drugs_cocaine"], "Weapon visible": ["criminal_use_firearm"]}, "report": "I conducted a traffic stop at {location} on a {vehicle}, plate {plate}, occupied x{occupants}. The reason for the stop was {reason}. During the stop I observed: {behaviour}. The outcome was {outcome}."}, "code5": {"emoji": "🚨", "title": "Code 5 / Felony Stop", "subtitle": "High-risk stop for felony suspect, stolen vehicle, violent offence, or matching BOLO.", "cheat": ["Request backup first", "Give location/vehicle/occupants/reason", "One officer gives commands", "Use cover and distance", "Remove occupants one at a time"], "fields": [["location", "Location", "Elgin Ave"], ["vehicle", "Vehicle", "Black Sultan RS"], ["plate", "Plate", "AB12 XYZ"], ["occupants", "Occupants", "2"], ["reason", "Reason for Code 5", "Stolen vehicle / felony BOLO / armed robbery suspect"], ["commands", "Commands / compliance notes", "Driver exited slowly, passenger refused, vehicle cleared", "textarea"], ["outcome", "Outcome", "Suspects secured, vehicle cleared"]], "steps": [["Threshold", "Code 5 is for higher-risk situations: felony suspect, felony vehicle description, or vehicle thought stolen.", ["Check BOLO/APB", "Request backup", "Relay reason and likely charges"]], ["Set position", "Use distance, cover, angles, and avoid crossfire.", ["Primary commands", "Other officers cover", "Do not all shout at once"]], ["Commands", "Engine off, keys out, hands visible, exit one at a time, face away, walk backwards.", ["Cuff and move to safe zone", "Repeat for all occupants", "Clear vehicle"]], ["Non-compliance", "If stationary and refusing, escalate carefully according to rank/tools available.", ["Warn clearly", "Beanbag/baton window options may depend on rank/SOP", "Document warnings"]]], "facts": ["Backup requested", "BOLO/APB checked", "Reason relayed", "Engine off command", "Hands visible", "Driver removed", "Passengers removed", "Vehicle cleared", "Suspect refused commands", "Weapon found", "Stolen vehicle confirmed", "Suspect fled", "Cuffs resisted/broken"], "radio": [["Request backup for Code 5", "{cs} requesting backup for a Code 5 felony stop at {location}. Vehicle: {vehicle}, plate {plate}, occupied x{occupants}. Reason: {reason}."], ["Start Code 5", "{cs} initiating Code 5 at {location} on {vehicle}, occupied x{occupants}. All units hold angles, one voice for commands."], ["Command script", "Driver, turn the engine off. Throw the keys out. Keep both hands visible. Open the door from the outside and step backwards towards my voice."], ["Vehicle clear", "{cs} vehicle clear at the Code 5. Suspects secured. Outcome: {outcome}."], ["Code 4", "{cs} code 4 from the Code 5 at {location}."]], "charges": {"Suspect refused commands": ["disobeying"], "Weapon found": ["c2"], "Stolen vehicle confirmed": ["stolen_vehicle"], "Suspect fled": ["evading"], "Cuffs resisted/broken": ["resisting"]}, "report": "A Code 5 felony stop was conducted at {location} on a {vehicle}, plate {plate}, occupied x{occupants}. The reason for the high-risk stop was {reason}. Commands/compliance notes: {commands}. Outcome: {outcome}."}, "bank": {"emoji": "🏦", "title": "Bank / 10-90 Negotiation", "subtitle": "Hostage safety, negotiation, demands, perimeter, pursuit transition, stay-behind duties.", "cheat": ["Call 10-90 and TAC", "Secure perimeter", "Confirm robber/hostage count", "Confirm demands/weapons/escape vehicle", "Keep calm and expect pursuit"], "fields": [["location", "Bank / Location", "Hawick Fleeca"], ["bankType", "Bank Type", "Low Value", "select:Low Value|Medium Value|High Value"], ["robbers", "Robbers", "1"], ["hostages", "Hostages", "1"], ["demands", "Demands", "No spikes / free passage"], ["weapons", "Weapons seen", "Pistol / Class 2 / unknown"], ["escape", "Escape vehicle", "Black Sultan RS"], ["plate", "Plate(s)", "AB12 XYZ"], ["hostageNames", "Hostage names / statements", "Name1 safe, Name2 saw weapon", "textarea"], ["negotiation", "Negotiation notes", "Robbers calm, demanded no spikes, hostage sounded safe", "textarea"], ["outcome", "Outcome", "Suspects left, pursuit started / suspects arrested"]], "steps": [["Initial response", "Break radio, call 10-90, direct units to TAC, establish inner/outer perimeter.", ["Do not rush the bank", "Stage EMS", "Prepare pursuit/intercept units"]], ["Negotiation opening", "Build rapport and slow the scene. First aim is hostage welfare and information.", ["Ask if everyone is safe", "Confirm robber count", "Confirm hostage count", "Confirm demands"]], ["Intel to gather", "Get weapons, escape vehicle, plates, clothing, whether any hostage is injured.", ["Repeat key info over TAC", "Do not promise unsafe/impossible terms", "Keep them talking"]], ["Exit phase", "When ready to leave, radio the transition and hold disciplined positions.", ["Do not crowd exit", "Prepare pursuit", "Assign stay-behind"]], ["Stay-behind", "Check hostages, pockets/ID, statements, BOLO, secure vault/keypad, start report.", ["Bank robbery charge type matters", "Do not stack marked bills with bank robbery", "Kidnapping may apply per hostage held"]]], "facts": ["10-90 called", "TAC assigned", "Perimeter set", "Robbers counted", "Hostages counted", "Hostage welfare checked", "Demands confirmed", "Weapons confirmed", "Escape vehicle identified", "Plate gathered", "Hostage released", "Suspects left", "Pursuit started", "Stay-behind assigned", "Vault/keypad secured", "Class 2 found", "Hostage held against will"], "radio": [["Initial 10-90", "Break, break, break, active bank robbery 10-90 at {location}. All available units respond Code 3 and switch to {tac}."], ["Situation update", "Break, break, situation is {robbers} robber(s), {hostages} hostage(s). Demands are {demands}. Weapons: {weapons}. Escape vehicle: {escape}, plate {plate}."], ["Negotiation opener", "Alright, talk to me. What can I do to help move this peacefully today? First I need to confirm everyone inside is safe."], ["Hostage welfare", "Can you put a hostage near the door or let me hear from them so I can confirm they are safe?"], ["Ready to leave", "Suspects at {location} are ready to leave. Units hold positions, watch crossfire, prepare for possible pursuit."], ["Stay behind", "{cs} staying behind at {location} to check hostages, pockets, IDs, BOLO and secure the bank."], ["Join pursuit", "{cs} is 76 to the pursuit from {location}, what's your 20?"]], "charges": {"Low Value": ["bank_low"], "Medium Value": ["bank_medium"], "High Value": ["bank_high"], "Hostage held against will": ["kidnapping"], "Class 2 found": ["c2"], "Pursuit started": ["evading"], "Weapons confirmed": ["criminal_use_firearm"]}, "report": "I responded to an active 10-90 at {location}. On arrival, units established a perimeter and negotiations began. The situation involved {robbers} robber(s) and {hostages} hostage(s). Demands were recorded as: {demands}. Weapons reported/seen: {weapons}. Escape vehicle: {escape}, plate(s): {plate}. Hostage details/statements: {hostageNames}. Negotiation notes: {negotiation}. Outcome: {outcome}."}, "drug": {"emoji": "🌿", "title": "Drug Call / 10-31", "subtitle": "Travel quietly, observe first, identify handoff/PC, detain/search/arrest cleanly.", "cheat": ["76 Code 2", "Downgrade near scene", "Observe before contact", "Confirmed handoff = strong PC", "Radio Code 4 or escalation"], "fields": [["location", "Location", "Vespucci"], ["description", "Suspect description", "Male, red hoodie"], ["observation", "What you observed", "Observed a handoff involving cash and a small baggie", "textarea"], ["items", "Evidence found", "14 cocaine bags, cash, pistol", "textarea"], ["outcome", "Outcome", "Detained / arrested / fled / Code 4"]], "steps": [["En route", "Call 76. Travel with lights, no sirens. Downgrade near the scene.", ["Do not spook suspects", "Say if you need no additionals or request one"]], ["Observe", "You need facts: handoff, cash, baggie, local interaction, matching description.", ["No handoff = more observation", "Confirmed handoff = likely PC"]], ["Move in", "If PC exists, identify yourself, watch hands, detain. Request additionals if risky.", ["Do not rush alone if weapon/multiple suspects", "Search based on PC/arrest/consent"]], ["Close", "Call Code 4, arrest, or pursuit update. Report exactly what you saw.", ["Write observation, not 'drug call so searched'"]]], "facts": ["Travelled Code 2", "Downgraded near scene", "Observed before contact", "Confirmed handoff", "Cash exchange seen", "Baggie/drug item seen", "Description matched", "Additional requested", "Suspect detained", "Drugs found", "10+ cocaine", "50+ cocaine", "10+ meth", "50+ meth", "Cannabis supplied", "Suspect fled", "Weapon found", "Code 4"], "radio": [["76 to drug call", "{cs} is 76 to the drug call at {location}, no additionals needed at this time."], ["23 on scene", "{cs} is 23 on the drug call at {location}, observing now."], ["Handoff witnessed", "Confirmed handoff witnessed on the drug call at {location}. Requesting additionals, standing by."], ["Moving in", "Confirmed handoff witnessed at {location}. {cs} moving in to detain."], ["Fleeing", "Suspect from the drug call is fleeing from {location}. Description: {description}."], ["Code 4", "{cs} code 4 on the drug call at {location}. Outcome: {outcome}."]], "charges": {"Confirmed handoff": ["sale_controlled"], "10+ cocaine": ["drugs_cocaine_intent"], "50+ cocaine": ["drugs_cocaine_traffic"], "10+ meth": ["drugs_meth_intent"], "50+ meth": ["drugs_meth_traffic"], "Cannabis supplied": ["cannabis_supply"], "Suspect fled": ["evading"], "Weapon found": ["criminal_use_firearm"]}, "report": "I responded to a drug call at {location}. I travelled Code 2 and downgraded near scene to observe. Suspect description: {description}. Observation: {observation}. Evidence/items located: {items}. Outcome: {outcome}."}, "pursuit": {"emoji": "🏎️", "title": "Pursuit / 10-80", "subtitle": "Primary/secondary roles, clean updates, spacing, risk, TPAC transition.", "cheat": ["Ask for 20 before joining", "Primary drives, secondary radios", "Keep line formation and spacing", "Call risk changes", "Transition to Code 5 when stopped"], "fields": [["location", "Current / Last 20", "Northbound Elgin Ave"], ["vehicle", "Vehicle", "Black Sultan RS"], ["plate", "Plate", "AB12 XYZ"], ["occupants", "Occupants", "2"], ["risk", "Risk notes", "100+, wrong lanes, property damage", "textarea"], ["outcome", "Outcome", "Boxed, bailed, Code 5, escaped"]], "steps": [["Joining", "Ask for the current 20. Do not blindly stack units.", ["Give way to pursuit vehicles", "Do not race for primary", "Request safe overtake side if needed"]], ["Roles", "Primary keeps visual and drives. Secondary updates location, direction and risk.", ["Air unit can take comms", "Secondary can stand by if Air-1 takes updates"]], ["Spacing", "Keep safe spacing to avoid brake checks and collisions.", ["At least several car lengths", "Line formation", "Do not overtake improperly"]], ["TPAC options", "Spikes, roadblock, PIT/tactical contact, tyres only in specific circumstances.", ["PIT under appropriate speed/conditions", "Motorcycles not for PIT", "Use warnings where required"]], ["End phase", "If vehicle stops or crashes, transition to Code 5 or foot pursuit.", ["Avoid all officers piling in", "Call bails and directions"]]], "facts": ["Primary identified", "Secondary identified", "Plate known", "Occupants known", "Speeds 100+", "Property damage", "Sidewalk / pedestrian area", "Wrong lanes", "Aggressive ramming", "Shots fired from vehicle", "Spike request", "Air-1 requested", "PIT authorised", "Suspect bailed", "Foot chase", "Suspect caught", "Suspect escaped"], "radio": [["Join pursuit", "{cs} is 76 to the pursuit, what's your 20?"], ["Attached", "{cs} attached to the pursuit. Current 20: {location}. Vehicle: {vehicle}, occupied x{occupants}."], ["Update", "Pursuit update: {vehicle}, plate {plate}, occupied x{occupants}, currently {location}. Risk: {risk}."], ["Request spikes", "Requesting spike units ahead of {location} for {vehicle}."], ["Bail", "Suspects bailing from {vehicle} at {location}. Direction of travel unknown/stand by."], ["Code 5 transition", "Vehicle stopped at {location}. Transitioning to Code 5."]], "charges": {"Speeds 100+": ["reckless_evading"], "Property damage": ["reckless_evading", "dangerous_driving"], "Sidewalk / pedestrian area": ["reckless_evading"], "Aggressive ramming": ["battery_gov", "vandal_gov"], "Shots fired from vehicle": ["criminal_use_firearm", "attempted_murder_gov"], "Foot chase": ["resisting"]}, "report": "I became involved in a pursuit at/near {location}. The vehicle was a {vehicle}, plate {plate}, occupied x{occupants}. Risk factors observed: {risk}. Outcome: {outcome}."}, "shots": {"emoji": "🔫", "title": "Shots Fired / 10-13 Risk", "subtitle": "Cover, location, suspect/weapon, injuries, EMS staging, BOLO.", "cheat": ["Take cover first", "Broadcast exact location", "Give suspect/weapon description", "Avoid crossfire", "Stage EMS then secure scene"], "fields": [["location", "Location", "Legion Square"], ["description", "Suspect description", "Purple clothing, rifle"], ["weapon", "Weapon", "Pistol / Class 2 / unknown"], ["injuries", "Injuries", "1 officer down / no injuries"], ["direction", "Direction / BOLO", "Northbound in black Sultan"], ["outcome", "Outcome", "Scene secure / suspect fled / suspect down"]], "steps": [["Immediate", "Cover first, then broadcast. Location and threat description matter more than a long story.", ["Call shots fired", "Give weapon if known", "Give injuries if known"]], ["Scene control", "Avoid crossfire, separate civilians, request EMS staging.", ["Do not tunnel vision", "Hold hard cover"]], ["Aftermath", "Secure suspect/evidence, medical, BOLO if fled, report.", ["Criminal use firearm if unlawfully used/displayed", "Assault/attempted murder depends on victim/harm"]]], "facts": ["Exact location called", "Cover taken", "Suspect description given", "Weapon seen", "Class 2 seen/found", "Officer shot/downed", "Officer killed", "Civilian injured", "Medical staged", "Suspect fled", "Scene secure", "BOLO sent"], "radio": [["Initial shots fired", "Shots fired, shots fired at {location}. Suspect: {description}. Weapon: {weapon}. Injuries: {injuries}."], ["EMS stage", "Requesting EMS to stage near {location} until scene is secure."], ["BOLO", "BOLO from shots fired: {description}, last seen {direction} from {location}."], ["Scene secure", "{cs} scene secure at {location}. EMS can move in."]], "charges": {"Class 2 seen/found": ["c2"], "Weapon seen": ["criminal_use_firearm"], "Officer shot/downed": ["attempted_murder_gov"], "Officer killed": ["murder_gov"], "Civilian injured": ["attempted_murder"], "Suspect fled": ["evading"]}, "report": "I responded to shots fired at {location}. Suspect description: {description}. Weapon: {weapon}. Injuries: {injuries}. Direction/BOLO details: {direction}. Outcome: {outcome}."}, "store": {"emoji": "🏪", "title": "Store Robbery", "subtitle": "Alarm response, suspect info, weapon, hostages, escape, pursuit/processing.", "cheat": ["Call store robbery location", "Check hostage/civilian safety", "Get suspect/weapon/vehicle", "Prepare pursuit", "Do not stack marked bills"], "fields": [["location", "Store / Location", "LTD Mirror Park"], ["suspects", "Suspects", "1"], ["hostages", "Hostages/Civilians", "0"], ["weapon", "Weapon", "Pistol"], ["vehicle", "Escape vehicle", "Black Sultan"], ["outcome", "Outcome", "Pursuit / arrest / escaped"]], "steps": [["Arrival", "Approach safely and confirm store robbery details.", ["Call location", "Set perimeter if active", "Watch exits"]], ["Contact", "If suspect still inside, gather demands and hostage status.", ["Avoid rushing with hostage", "Prepare pursuit"]], ["Finish", "Secure store, check clerk/civilians, process/report.", ["Store robbery does not stack with marked bills"]]], "facts": ["Store alarm", "Weapon seen", "Hostage/civilian held", "Suspect fled", "Pursuit started", "Marked bills found", "Class 2 found", "Suspect arrested"], "radio": [["Initial", "{cs} responding to active store robbery at {location}."], ["Update", "Store robbery update at {location}: {suspects} suspect(s), {hostages} hostage/civilian(s), weapon: {weapon}, escape vehicle: {vehicle}."], ["Code 4", "{cs} code 4 from the store robbery at {location}. Outcome: {outcome}."]], "charges": {"Store alarm": ["store_robbery"], "Weapon seen": ["criminal_use_firearm"], "Hostage/civilian held": ["kidnapping"], "Suspect fled": ["evading"], "Class 2 found": ["c2"]}, "report": "I responded to a store robbery at {location}. Suspects: {suspects}. Hostages/civilians: {hostages}. Weapon: {weapon}. Escape vehicle: {vehicle}. Outcome: {outcome}."}, "laundering": {"emoji": "💼", "title": "Money Laundering / 10-21", "subtitle": "Briefcase + interaction range with launderer gives PC; detain safely.", "cheat": ["Go to CAD ping", "Look for briefcase", "Interaction range matters", "Detain launderer/local when safe", "Seize briefcases/evidence"], "fields": [["location", "Location", "Textile City"], ["description", "Suspect description", "Black hoodie, carrying briefcase"], ["observation", "Observation", "Suspect holding briefcase near launderer", "textarea"], ["items", "Evidence", "Briefcase(s), marked bills"], ["outcome", "Outcome", "Detained / fled / arrested"]], "steps": [["PC check", "Money laundering PC comes from suspect within interaction range of launderer and holding briefcase.", ["See briefcase", "Confirm location/CAD", "Move in safely"]], ["Action", "Detain suspect and launderer/local when safe.", ["Watch for ambush", "Request additional if multiple suspects"]], ["Report", "Write the observed briefcase/location facts.", ["Do not just write 'laundering call'"]]], "facts": ["CAD ping checked", "Briefcase seen", "Interaction range confirmed", "Launderer/local detained", "Briefcases found", "Marked bills found", "Suspect fled", "Weapon found"], "radio": [["76", "{cs} is 76 to a possible money laundering call at {location}."], ["PC observed", "{cs} has visual on suspect carrying briefcase near launderer at {location}. Moving to detain/requesting additionals."], ["Code 4", "{cs} code 4 from laundering call at {location}. Outcome: {outcome}."]], "charges": {"Briefcase seen": ["money_laundering"], "Briefcases found": ["money_laundering"], "Marked bills found": ["marked_bills"], "Suspect fled": ["evading"], "Weapon found": ["criminal_use_firearm"]}, "report": "I responded to a possible money laundering call at {location}. Suspect description: {description}. Observation: {observation}. Evidence: {items}. Outcome: {outcome}."}, "bartering": {"emoji": "🤝", "title": "Suspicious Stranger / Bartering", "subtitle": "Interaction with known stranger/trafficker gives PC; charge only what they possess.", "cheat": ["Go to CAD location", "Observe interaction range", "Detain stranger/local if safe", "Charge only possessed illegal items", "Report observation clearly"], "fields": [["location", "Location", "Sandy Shores"], ["description", "Suspect description", "Green jacket"], ["observation", "Observation", "Suspect interacting with suspicious stranger", "textarea"], ["items", "Items found", "Drugs / marked bills / weapon"], ["outcome", "Outcome", "Arrested / released"]], "steps": [["Observe", "Suspicious stranger calls require interaction/proximity facts.", ["Confirm suspect near stranger", "Watch handoff if visible"]], ["Detain/search", "Detain when safe; charge based on items found.", ["Do not invent sale if only possession is proven"]], ["Report", "Write the interaction and items seized.", []]], "facts": ["Stranger located", "Interaction range confirmed", "Handoff seen", "Drugs found", "Marked bills found", "Weapon found", "Suspect fled"], "radio": [["76", "{cs} is 76 to suspicious stranger/bartering call at {location}."], ["Moving in", "{cs} has suspect interacting with suspicious stranger at {location}, moving to detain."], ["Code 4", "{cs} code 4 from suspicious stranger call at {location}. Outcome: {outcome}."]], "charges": {"Handoff seen": ["sale_controlled"], "Drugs found": ["drugs_cocaine"], "Marked bills found": ["marked_bills"], "Weapon found": ["criminal_use_firearm"], "Suspect fled": ["evading"]}, "report": "I responded to a suspicious stranger/bartering call at {location}. Suspect: {description}. Observation: {observation}. Items found: {items}. Outcome: {outcome}."}, "electronic": {"emoji": "💻", "title": "Electronic Theft / Device Hacking", "subtitle": "Tablet/device in use near civilians or vulnerable ATMs gives PC.", "cheat": ["Check CAD ping", "Look for tablet/device", "Near ATM/civilians matters", "Detain if device in use", "Seize hacking equipment"], "fields": [["location", "Location", "ATM / Legion"], ["description", "Suspect description", "White hoodie"], ["observation", "Observation", "Tablet in use near ATM/civilians", "textarea"], ["items", "Evidence", "RF scanner / ATM hacker / tablet"], ["outcome", "Outcome", "Detained / fled / arrested"]], "steps": [["PC check", "Device hacking PC if suspect seen with a tablet/device in use near vulnerable ATMs/civilians.", ["Confirm device", "Confirm proximity", "Move in safely"]], ["Evidence", "Seize hacking equipment.", ["RF scanner/ATM hacker may support electronic theft and theft equipment"]]], "facts": ["CAD ping checked", "Tablet/device seen", "Near ATM/civilians", "RF scanner found", "ATM hacker found", "Suspect fled", "Weapon found"], "radio": [["76", "{cs} is 76 to electronic theft/device hacking call at {location}."], ["PC observed", "{cs} has visual on suspect using device near {location}. Moving to detain."], ["Code 4", "{cs} code 4 from device hacking at {location}. Outcome: {outcome}."]], "charges": {"Tablet/device seen": ["electronic_theft"], "RF scanner found": ["electronic_theft", "theft_equipment"], "ATM hacker found": ["electronic_theft", "theft_equipment"], "Suspect fled": ["evading"], "Weapon found": ["criminal_use_firearm"]}, "report": "I responded to electronic theft/device hacking at {location}. Suspect: {description}. Observation: {observation}. Evidence: {items}. Outcome: {outcome}."}, "armoured": {"emoji": "🚚", "title": "Armoured Truck / Train", "subtitle": "Scout CAD ping/routes; do not camp chop shops; major crime handling.", "cheat": ["Scout source/CAD ping first", "Do not wait at chop shop immediately", "Call if actively stolen/syphoned", "Expect pursuit/ambush", "Major crime impound limits"], "fields": [["location", "Location / route", "Great Ocean Hwy"], ["vehicle", "Truck/train info", "Armoured truck"], ["suspects", "Suspects", "3"], ["observation", "Observation", "Truck stopped/surrounded, guards down", "textarea"], ["outcome", "Outcome", "Pursuit / suspects caught / escaped"]], "steps": [["Initial", "If occupied by employee and normal, leave it. Only act if being stolen/syphoned or reported.", ["Go to CAD ping", "Scout possible route", "Do not camp chop shop first"]], ["Engagement", "Treat as major crime with potential ambush.", ["Request suitable units", "Coordinate pursuit/intercepts"]], ["After", "Secure truck/evidence and report role of each suspect.", []]], "facts": ["CAD ping checked", "Truck/train actively stolen", "Truck surrounded", "Syphoning observed", "Suspect assisting", "Pursuit started", "Shots fired", "Class 2 found", "Suspect caught"], "radio": [["Initial", "{cs} is 76 to possible armoured truck/train incident near {location}."], ["Confirmed active", "Confirmed active armoured truck/train incident near {location}. {suspects} suspect(s), {observation}. Requesting additionals."], ["Code 4", "{cs} code 4 from armoured truck/train incident near {location}. Outcome: {outcome}."]], "charges": {"Suspect assisting": ["armoured_truck"], "Pursuit started": ["evading"], "Shots fired": ["criminal_use_firearm", "attempted_murder_gov"], "Class 2 found": ["c2"]}, "report": "I responded to an armoured truck/train incident near {location}. Vehicle/info: {vehicle}. Suspects: {suspects}. Observation: {observation}. Outcome: {outcome}."}, "processing": {"emoji": "📋", "title": "Processing / MDT Report", "subtitle": "ID, care, search, evidence, Miranda, charges, report narrative.", "cheat": ["Duty of care: medical/food/water", "Confirm ID and BOLO", "Search and seize illegal items", "Read Miranda when required", "Report after questioning/evidence"], "fields": [["suspect", "Suspect name", "John Doe"], ["location", "Incident location", "MRPD / Legion"], ["pc", "Probable cause / why arrested", "Observed handoff and drugs found", "textarea"], ["evidence", "Evidence seized", "14 cocaine bags, pistol", "textarea"], ["chargesManual", "Manual charges / notes", "Sale of Controlled Substance, Possession with Intent", "textarea"], ["outcome", "Outcome", "Processed MRPD / transported Bolingbroke"]], "steps": [["Care and ID", "Offer/consider medical care, food/water. Ask for ID, fingerprint if needed, check BOLOs.", ["Government building with detention block", "If violent APB, request guard in cells"]], ["Search/seize", "Search for weapons before vehicle transport. Seize illegal items into evidence.", ["Weapons on scene", "Drugs/stolen goods at holding cells", "Legal items usually not seized unless used illegally"]], ["Miranda/charges", "Inform why arrested and read rights before transport/questioning when appropriate.", ["Do not over-stack incompatible charges", "Use discretion only if authorised/unaffiliated"]], ["Report", "Write: call received → arrival → observation → lawful action → evidence → outcome.", ["Avoid vague language", "Explain why each charge applies"]]], "facts": ["Medical offered/handled", "Food/water offered", "ID confirmed", "BOLO checked", "Miranda read", "Weapons seized", "Drugs seized", "Stolen goods seized", "Evidence logged", "Report written", "Vehicle impounded", "Transported"], "radio": [["Processing update", "{cs} processing {suspect} from incident at {location}."], ["Miranda", "You have the right to remain silent. Anything you say or do may be used against you in a court of law. You have the right to an attorney. If you cannot afford one, one will be provided by the state if available. Do you understand these rights as I have read them to you?"]], "charges": {}, "report": "Suspect: {suspect}. Incident location: {location}. Probable cause/arrest basis: {pc}. Evidence seized: {evidence}. Charges/notes: {chargesManual}. Outcome: {outcome}."}};
+const CHARGES = {"armoured_truck": ["ARMOURED TRUCK HEIST", 7500, 10, "Assisting in any capacity in the attempt to hijack an armoured truck."], "assault_gov": ["ASSAULT ON A GOVERNMENT EMPLOYEE", 4000, 6, "Less lethal harm to gov employee. Stackable per person."], "attempted_murder": ["ATTEMPTED MURDER", 7000, 7, "Attempts to take the life of a civilian or incapacitates by less lethal means."], "attempted_murder_gov": ["ATTEMPTED MURDER ON A GOVERNMENT EMPLOYEE", 10000, 10, "Officer downed/injured by lethal means or attempted killing. Stackable per person."], "murder_gov": ["MURDER ON A GOVERNMENT EMPLOYEE", 15000, 15, "Government employee killed/wakes up in hospital. Stackable per person."], "battery_gov": ["BATTERY ON A GOVERNMENT EMPLOYEE", 2000, 4, "Shoved/tackled government employee. Stackable per person."], "c2": ["POSSESSION OF A CLASS 2 FIREARM", 10000, 8, "Class 2 weapon. Do not stack with Criminal Possession of a Firearm."], "criminal_use_firearm": ["CRIMINAL USE OF FIREARM", 6000, 6, "Discharges firearm for no legal reason or displays in city/town."], "stolen_vehicle": ["POSSESSION OF A STOLEN VEHICLE", 2500, 5, "Principal operator/possessor of stolen vehicle."], "evading": ["EVADING", 2000, 6, "Vehicle/foot fleeing that does not meet Reckless Evading. Do not stack with Reckless/Resisting for same incident."], "reckless_evading": ["RECKLESS EVADING", 6000, 6, "Fleeing with 100+ mph, property damage, or sidewalks/pedestrian area. Do not stack with Evading/Resisting for same incident."], "resisting": ["RESISTING ARREST", 2000, 3, "Foot/non-motorised escape, avoiding cuffs, breaking cuffs. Do not stack with Evading/Reckless for same incident."], "disobeying": ["DISOBEYING A GOVERNMENT EMPLOYEE", 1500, 3, "Does not obey lawful order from government employee."], "dangerous_driving": ["DANGEROUS DRIVING", 3000, 3, "No regard for traffic laws/endangering road users."], "money_laundering": ["MONEY LAUNDERING", 3500, 6, "Transactions to process funds gained through criminal activity."], "sale_controlled": ["SALE OF CONTROLLED SUBSTANCE", 3000, 6, "Spotted making a handoff of an illegal drug."], "marked_bills": ["POSSESSION OF MARKED BILLS", 2500, 3, "Stackable per 50k. Do not stack with bank/store/jewellery robbery."], "electronic_theft": ["ELECTRONIC THEFT", 2500, 5, "Uses hacking equipment such as RF scanner/ATM hacker."], "theft_equipment": ["POSSESSION OF THEFT EQUIPMENT", 1200, 0, "Equipment used to deprive property: RF, ATM hacker, hack chips, cards, thermite."], "store_robbery": ["STORE ROBBERY", 4000, 7, "Robs a store. Do not stack with marked bills."], "bank_low": ["LOW VALUE BANK ROBBERY", 20000, 20, "Fleeca/Blaine. Do not stack with marked bills."], "bank_medium": ["MEDIUM VALUE BANK ROBBERY", 30000, 25, "Pine Bank. Do not stack with marked bills."], "bank_high": ["HIGH VALUE BANK ROBBERY", 40000, 30, "Pacific/Grand Senora. Do not stack with marked bills."], "kidnapping": ["KIDNAPPING", 4000, 7, "Civilian held against will. Stackable per person."], "street_warfare": ["STREET WARFARE", 15000, 15, "Mass shootings/fighting group vs group. 4+ is group. Do not stack with Terrorism."], "drugs_cocaine": ["POSSESSION OF COCAINE", 1500, 3, "1-10 cocaine bags."], "drugs_cocaine_intent": ["POSSESSION OF COCAINE WITH INTENT TO DISTRIBUTE", 3000, 5, "10+ cocaine."], "drugs_cocaine_traffic": ["COCAINE TRAFFICKING", 4000, 7, "50+ cocaine. Do not stack with simple possession/intent."], "drugs_meth": ["POSSESSION OF METH", 2500, 5, "1-10 meth."], "drugs_meth_intent": ["POSSESSION OF METH WITH INTENT TO DISTRIBUTE", 4000, 8, "10+ meth."], "drugs_meth_traffic": ["METH TRAFFICKING", 5500, 10, "50+ meth. Do not stack with simple possession/intent."], "cannabis_supply": ["UNLAWFULLY SUPPLYING CANNABIS", 3000, 5, "Cannabis supplied/sold outside legal store context; do not stack with Sale of Controlled Substance."], "possession_prohibited": ["POSSESSION OF PROHIBITED WEAPONS/ITEMS", 1000, 3, "7.62 ammo, molotovs, broken bottles, jewels, etc."], "vandal_gov": ["VANDALISM OF GOVERNMENT PROPERTY", 1500, 4, "Damage to government property. Stackable."]};
+let current = null, seconds = 0, timer = null;
+
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
+function get(id){ return (el(id)?.value || '').trim(); }
+function cs(){ return get('callsign') || '[CALLSIGN]'; }
+
+function saveProfile(){
+ localStorage.setItem('lspdProfile', JSON.stringify({callsign:get('callsign'), officer:get('officer'), tac:get('tac')}));
+}
+function loadProfile(){
+ try {
+  const p=JSON.parse(localStorage.getItem('lspdProfile')||'{}');
+  if(p.callsign) el('callsign').value=p.callsign;
+  if(p.officer) el('officer').value=p.officer;
+  if(p.tac) el('tac').value=p.tac;
+ } catch(e) {}
+}
+
+function renderMenu(){
+ const q=(el('menuSearch')?.value||'').toLowerCase();
+ let html = `<button class="full ${current===null?'active':''}" onclick="home()">🏠 Cheat Sheet Home</button>`;
+ Object.entries(DATA).forEach(([key,s])=>{
+  const text=(s.title+' '+s.subtitle+' '+s.cheat.join(' ')).toLowerCase();
+  if(q && !text.includes(q)) return;
+  html += `<button class="full ${current===key?'active':''}" onclick="openScenario('${key}')">${s.emoji} ${esc(s.title)}</button>`;
+ });
+ el('menu').innerHTML=html;
+}
+
+function home(){
+ current=null; renderMenu();
+ el('title').textContent='Cheat Sheet Home';
+ el('radioList').innerHTML='';
+ el('charges').innerHTML='Tick facts in a scenario to see likely charges and warnings.';
+ el('output').textContent='Open a scenario or choose a radio template.';
+ const cards = Object.entries(DATA).map(([key,s])=>`
+  <div class="card" onclick="openScenario('${key}')">
+   <h3>${s.emoji} ${esc(s.title)}</h3>
+   <div class="muted">${esc(s.subtitle)}</div>
+   <ul>${s.cheat.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  </div>`).join('');
+ el('content').innerHTML = `
+  <div class="section">
+   <div class="info"><b>How to use:</b> keep this open on a second monitor. Start on this cheat sheet, click the scenario, fill the scene fields, tick what happened, copy radio lines, then build a report.</div>
+  </div>
+  <div class="homeGrid">${cards}</div>
+  <div class="section" style="margin-top:14px">
+   <h2>Core radio formula</h2>
+   <div class="good"><b>Callsign → status/action → location → key facts → request.</b><br><br>
+   Example: <span class="kbd">920 is 76 to the drug call at Vespucci, no additionals needed.</span></div>
+  </div>
+  <div class="section">
+   <h2>Core report formula</h2>
+   <div class="good"><b>Call received → arrival → observation → lawful action → suspect behaviour → evidence → outcome → charges.</b></div>
+  </div>
+  <div class="section">
+   <h2>Search / arrest justification</h2>
+   <div class="pillrow">
+    <span class="pill">Consent</span><span class="pill">Probable cause</span><span class="pill">Incident to arrest</span><span class="pill">Weapon frisk</span><span class="pill">Inventory search</span><span class="pill">Visible contraband</span><span class="pill">Confirmed handoff</span><span class="pill">BOLO/APB match</span>
+   </div>
+  </div>
+  <div class="section">
+   <h2>Fast comms examples</h2>
+   <div class="quickgrid">
+    <div class="info"><b>Drug:</b><br>920 is 76 to the drug call at X, no additionals needed. 920 is 23, observing now.</div>
+    <div class="info"><b>Pursuit:</b><br>920 is 76 to the pursuit, what's your 20?</div>
+    <div class="info"><b>Bank:</b><br>Break, break, active 10-90 at X, all units respond Code 3, switch TAC.</div>
+    <div class="info"><b>Code 4:</b><br>920 code 4 on the call at X.</div>
+   </div>
+  </div>`;
+}
+
+function fieldHtml(f){
+ const [id,label,ph,type] = f;
+ if(type && type.startsWith('select:')) {
+   return `<div><label>${esc(label)}</label><select id="${id}" oninput="refresh()">${type.replace('select:','').split('|').map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
+ }
+ if(type==='textarea') return `<div class="wide"><label>${esc(label)}</label><textarea id="${id}" placeholder="${esc(ph)}" oninput="refresh()"></textarea></div>`;
+ return `<div><label>${esc(label)}</label><input id="${id}" placeholder="${esc(ph)}" oninput="refresh()"></div>`;
+}
+
+function openScenario(key){
+ current=key; renderMenu();
+ const s=DATA[key];
+ el('title').textContent = `${s.emoji} ${s.title}`;
+ el('content').innerHTML = `
+  <div class="section">
+   <div class="info">${esc(s.subtitle)}</div>
+  </div>
+  <div class="guide">
+   <div>
+    <div class="section">
+     <h2>Scene fields</h2>
+     <div class="formGrid">${s.fields.map(fieldHtml).join('')}</div>
+    </div>
+    <div class="section">
+     <h2>Facts / what happened</h2>
+     ${s.facts.map(f=>`<label class="check"><input type="checkbox" data-fact="${esc(f)}" onchange="refresh()"> <span>${esc(f)}</span></label>`).join('')}
+    </div>
+   </div>
+   <div>
+    <div class="section">
+     <h2>Guided playbook</h2>
+     ${s.steps.map((st,i)=>`<div class="step"><h3>${i+1}. ${esc(st[0])}</h3><p>${esc(st[1])}</p>${st[2]?.length?`<ul>${st[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')}
+    </div>
+    <div class="warn"><b>Don’t over-explain on radio.</b><br>Short comms on radio. Detail goes into the report.</div>
+   </div>
+  </div>`;
+ refresh();
+}
+
+function facts(){
+ return [...document.querySelectorAll('[data-fact]:checked')].map(x=>x.getAttribute('data-fact'));
+}
+
+function values(){
+ const out={cs:cs(), officer:get('officer'), tac:get('tac') || 'next available TAC'};
+ if(current){
+  DATA[current].fields.forEach(f=>out[f[0]]=get(f[0]) || `[${f[1]}]`);
+ }
+ return out;
+}
+
+function template(t){
+ const v=values();
+ return t.replace(/\{(\w+)\}/g,(_,k)=>v[k] ?? `[${k}]`);
+}
+
+function renderRadio(){
+ if(!current) return;
+ const s=DATA[current];
+ el('radioList').innerHTML = s.radio.map((r,i)=>`
+  <div class="radio">
+   <b>${esc(r[0])}</b>
+   <p>${esc(template(r[1]))}</p>
+   <button class="small" onclick="useRadio(${i})">Use this</button>
+  </div>`).join('');
+}
+
+function useRadio(i){
+ const r=DATA[current].radio[i];
+ el('output').textContent = template(r[1]);
+}
+
+function suggestedCharges(){
+ if(!current) return {keys:[], warnings:[]};
+ const s=DATA[current];
+ const f=facts();
+ let keys=[];
+ function add(k){ if(!keys.includes(k)) keys.push(k); }
+ for(const fact of f){
+   const mapped=s.charges[fact];
+   if(mapped) mapped.forEach(add);
+ }
+ if(current==='bank') {
+  const bt=get('bankType');
+  if(bt==='Low Value') add('bank_low');
+  if(bt==='Medium Value') add('bank_medium');
+  if(bt==='High Value') add('bank_high');
+ }
+ let warnings=[];
+ if(keys.includes('reckless_evading') && keys.includes('evading')) {
+   keys = keys.filter(k=>k!=='evading');
+   warnings.push('Use Reckless Evading OR Evading for the same vehicle pursuit, not both.');
+ }
+ if((keys.includes('reckless_evading') || keys.includes('evading')) && keys.includes('resisting')) {
+   warnings.push('Resisting normally should not stack with Evading/Reckless for the same incident unless it is clearly separate.');
+ }
+ if((keys.includes('bank_low') || keys.includes('bank_medium') || keys.includes('bank_high') || keys.includes('store_robbery')) && keys.includes('marked_bills')) {
+   warnings.push('Do not stack Possession of Marked Bills with bank/store/jewellery robbery from the same incident.');
+ }
+ if(keys.includes('cannabis_supply') && keys.includes('sale_controlled')) {
+   warnings.push('Cannabis supply should not be stacked with Sale of Controlled Substance for the same cannabis sale.');
+ }
+ if(keys.includes('c2')) warnings.push('Class 2 possession should not stack with Criminal Possession of a Firearm.');
+ return {keys,warnings};
+}
+
+function renderCharges(){
+ const result = suggestedCharges();
+ const keys = result.keys, warnings = result.warnings;
+ if(!keys.length && !warnings.length) {
+  el('charges').innerHTML = 'No obvious charges yet. Tick facts first.';
+  return;
+ }
+ let html = keys.map(k=>{
+   const c=CHARGES[k]; if(!c) return '';
+   return `<div class="charge"><div><b>${esc(c[0])}</b><br><small>${esc(c[3])}</small></div><small>$${Number(c[1]).toLocaleString()} / ${c[2]} mo</small></div>`;
+ }).join('');
+ if(warnings.length) html += `<div class="warn"><b>Warnings</b><ul>${warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
+ el('charges').innerHTML = html;
+}
+
+function refresh(){
+ renderRadio();
+ renderCharges();
+}
+
+function buildReport(){
+ if(!current) { el('output').textContent='Open a scenario first.'; return; }
+ const s=DATA[current];
+ let v=values();
+ let body = s.report.replace(/\{(\w+)\}/g,(_,k)=>v[k] ?? `[${k}]`);
+ const f=facts();
+ const result=suggestedCharges();
+ const chargeLines=result.keys.map(k=> {
+   const c=CHARGES[k]; return c ? `- ${c[0]} ($${Number(c[1]).toLocaleString()} / ${c[2]} mo)` : '';
+ }).filter(Boolean).join('\n');
+ const warningLines=result.warnings.map(w=>`- ${w}`).join('\n');
+ el('output').textContent =
+`Officer: ${v.cs} ${v.officer}
+Scenario: ${s.title}
+TAC: ${v.tac}
+Timer: ${get('timer')}
+
+Narrative:
+${body}
+
+Confirmed facts:
+${f.length ? '- '+f.join('\n- ') : '- None ticked'}
+
+Suggested charges:
+${chargeLines || '- None suggested'}
+
+Warnings / compatibility:
+${warningLines || '- None'}
+
+Report reminder:
+Use witnessed facts. Explain why the stop/detention/search/arrest was lawful. Keep radio short; put detail in the report.`;
+}
+
+function copyOutput(){
+ navigator.clipboard.writeText(el('output').textContent || '');
+}
+function clearOutput(){ el('output').textContent=''; }
+
+function startTimer(){
+ if(timer) return;
+ timer=setInterval(()=>{seconds++; const m=String(Math.floor(seconds/60)).padStart(2,'0'); const s=String(seconds%60).padStart(2,'0'); el('timer').value=`${m}:${s}`; },1000);
+}
+function resetTimer(){ clearInterval(timer); timer=null; seconds=0; el('timer').value='00:00'; }
+
+loadProfile();
+renderMenu();
+home();
+</script>
+</body>
+</html>
